@@ -127,7 +127,7 @@ python scripts/run_ablation.py --config configs/moment_detr.yaml --compare-arch
 
 ```bash
 # Multi-seed stability check & optional SetAttentionReranker
-python scripts/run_cv.py --config configs/moment_detr.yaml --seeds 42 123 3407
+python scripts/run_cv.py --config configs/moment_detr.yaml --seeds 42 2218 612
 python scripts/run_cv.py --config configs/moment_detr.yaml --arch set_transformer
 
 # Zero-shot Qwen3-VL-8B reference (unbudgeted, top_k=None)
