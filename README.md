@@ -1,5 +1,9 @@
 # MARS: Multi-Moment Attribution and Set Reranking
 
+[![Unit Tests](https://github.com/12-Ttt/MARS/actions/workflows/ci.yml/badge.svg)](https://github.com/12-Ttt/MARS/actions/workflows/ci.yml)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-4A9470)](LICENSE)
+
 [Why MARS?](#why-mars) · [Method](#method) · [Results](#results) · [Quick Start](#quick-start)
 
 Lightweight, training-free-backbone set reranking and error attribution for multi-moment video temporal grounding (`GT ≥ 2`) on QVHighlights. MARS completes missed spans from 2s multi-scale saliency curves and trains a **74K-parameter Listwise MLP** (sub-millisecond CPU inference) with Hungarian marginal bipartite matching gains.
