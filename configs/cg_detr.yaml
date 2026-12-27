@@ -1,0 +1,53 @@
+detector_name: cg_detr
+display_name: CG-DETR
+venue: "PR 2026"
+
+data:
+  annotations_path: data/raw/highlight_val_release.jsonl
+  predictions_path: data/predictions/cg_detr_val_preds.jsonl
+  min_gt_moments: 2
+  n_splits: 5
+  default_duration: 150.0
+
+candidates:
+  clip_duration: 2.0
+  window_scales: [2, 4, 6, 8, 12]
+  detector_top_m: 10
+  max_peaks_per_scale: 5
+  min_peak_distance: 2
+  peak_prominence: 0.05
+  scale_support_iou: 0.5
+  merge_iou_threshold: 0.75
+  max_candidates: 30
+
+model:
+  arch: mlp
+  hidden_dim: 256
+  d_model: 128
+  nhead: 4
+  dim_feedforward: 256
+  num_layers: 2
+  dropout: 0.1
+
+training:
+  label_mode: tiou_weighted
+  tiou_threshold: 0.3
+  eval_thresholds: [0.3, 0.5, 0.7]
+  include_detector_prior: false
+  lr: 0.001
+  weight_decay: 0.01
+  epochs: 25
+  batch_size: 16
+  grad_clip_norm: 5.0
+  oracle_prob_start: 1.0
+  oracle_prob_end: 0.5
+  use_final_epoch: true
+  seed: 42
+  device: cpu
+
+inference:
+  top_k: 3
+  adjacency_gap_sec: 4.0
+  nms_iou_threshold: 0.60
+
+output_dir: outputs/cg_detr

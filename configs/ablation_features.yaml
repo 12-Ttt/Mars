@@ -1,0 +1,28 @@
+label_modes:
+  - raw_hit
+  - new_hit
+  - tiou_weighted
+
+feature_groups:
+  - name: saliency
+    display_name: "Saliency (6 dims)"
+    dim: 6
+    indices: [0, 1, 2, 3, 4, 5]
+  - name: boundary
+    display_name: "Boundary Confidence (5 dims)"
+    dim: 5
+    indices: [6, 7, 8, 9, 10]
+  - name: temporal
+    display_name: "Temporal Duration & Position (5 dims)"
+    dim: 5
+    indices: [11, 12, 13, 14, 15]
+  - name: cross_scale
+    display_name: "Cross-Scale Consistency (5 dims)"
+    dim: 5
+    indices: [16, 17, 18, 19, 20]
+  - name: dynamic_set
+    display_name: "Selected-Set IoU & Coverage (4 dims)"
+    dim: 4
+    indices: [21, 22, 23, 24]
+
+gt_buckets: ["2", "3", "4+"]
